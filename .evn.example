@@ -1,0 +1,29 @@
+# Settings template (committed). Copy to .env (git-ignored) and edit there;
+# the first build does the copy for you. Every key keeps the default below
+# unless .env sets it. Turned into src/local_config.h at build time.
+
+# Defaults for a fresh board only: everything below except MODE can be
+# changed later on the web page http://<HOSTNAME>.local/setup, and a board
+# with no WiFi set starts its own WiFi "Printer-Setup-XXXX" to set it up.
+# Leave WiFi empty for a firmware you share with others.
+
+# WiFi network to join (2.4 GHz only)
+WIFI_SSID=
+WIFI_PASSWORD=
+
+# Name shown in the AirPrint printer list on iPhone / Mac
+# (empty: the model of the printer plugged in)
+PRINTER_NAME=
+
+# Network host name: the web page is http://<HOSTNAME>.local/
+HOSTNAME=airprint
+
+# normal: print to the USB printer
+# debug:  like normal, plus remote access for a board not connected to a
+#         computer: log, crash dumps and firmware updates over WiFi
+#         (tools/remote.py, pio run -t ota). Anyone on the network can update
+#         the firmware, so only on a network you trust. Switching to normal
+#         over WiFi removes the WiFi updates: the next one needs USB.
+# dev:    no printer needed; AirPrint jobs are converted but not printed, and
+#         the last job's printer data is served at http://<HOSTNAME>.local/dev/last-job.prn
+MODE=normal
